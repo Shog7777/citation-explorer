@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citation Explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div>
+      <h1>Citation Explorer</h1>
+      <p class="soft">اعرف وين انذكرت كل ورقة في بحثك، وليش.</p>
+    </div>
+    <label class="button" id="change" hidden>ملف ثاني<input type="file" class="file" accept=".pdf,.docx,.odt,.txt,.md,.doc"></label>
+  </div>
+</header>
+
+<main>
+  <div id="intro" class="hero">
+    <h2>كل مرجع في بحثك: وين انذكر، وليش</h2>
+    <p class="soft">أداة للطلاب تقرأ البحث وتربط كل مرجع بالشابتر والسكشن والجملة اللي انذكر فيها.</p>
+    <button type="button" id="sample">جرّب بمثال جاهز</button>
+  </div>
+  <label id="drop">
+    <h2>ارفع ملف البحث</h2>
+    <p class="soft">اسحبه هنا، أو اختره من جهازك (Word أو PDF أو ODT أو نص)</p>
+    <span class="button primary">اختيار ملف<input type="file" class="file" id="file" accept=".pdf,.docx,.odt,.txt,.md,.doc"></span>
+    <p class="soft">يدعم التوثيق المرقم مثل [3] ونمط APA. ملفك يبقى في متصفحك، ولا يُرسل للإنترنت إلا عنوان المرجع اللي تختاره.</p>
+  </label>
+  <p id="status" role="status"></p>
+
+  <div id="tabs" class="tabs" hidden>
+    <button type="button" data-view="overview">نظرة عامة</button>
+    <button type="button" data-view="papers">المراجع بالتفصيل</button>
+    <button type="button" id="export">تنزيل جدول CSV</button>
+    <button type="button" id="print">طباعة الصفحة</button>
+  </div>
+  <section id="overview" hidden></section>
+
+  <div id="work" hidden>
+    <aside aria-label="المراجع">
+      <form id="ask">
+        <input type="number" id="number" min="1" required placeholder="رقم الورقة" aria-label="رقم الورقة">
+        <button class="primary">اعرض</button>
+      </form>
+      <input type="search" id="search" placeholder="ابحث بعنوان أو سكشن" aria-label="بحث في المراجع">
+      <div id="papers"></div>
+    </aside>
+    <section id="result" aria-live="polite"></section>
+  </div>
+</main>
+<footer class="soft">الملف يتحلل داخل متصفحك. سبب الاستشهاد تقدير آلي، فراجعه قبل ما تعتمد عليه.
+  <a href="https://github.com/Shog7777/citation-explorer">الكود على GitHub</a></footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
